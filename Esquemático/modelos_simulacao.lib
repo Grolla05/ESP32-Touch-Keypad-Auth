@@ -1,0 +1,37 @@
+* Modelos simplificados, usados somente na simulacao do LTspice.
+* Nao representam o hardware real: servem para o esquema "fechar" e simular (.op).
+
+* ESP32 DevKit: regulador interno (VIN -> 3V3), pads touch em alta impedancia
+* (o sensor capacitivo e interno ao chip), SDA/SCL em alta impedancia.
+* Saidas no ponto de operacao: BUZ e LED_OK em nivel alto, LED_ERR em nivel baixo
+* (resistencia de saida ~30 ohm), para conferir correntes de base e de LED.
+.subckt ESP32_TOUCH PAD1 PAD2 PAD3 PAD4 PAD5 PAD6 SDA SCL BUZ LEDOK LEDERR VIN V33 GNDP
+R_VIN VIN GNDP 250
+V_REG V33 GNDP 3.3
+R_P1 PAD1 GNDP 100Meg
+R_P2 PAD2 GNDP 100Meg
+R_P3 PAD3 GNDP 100Meg
+R_P4 PAD4 GNDP 100Meg
+R_P5 PAD5 GNDP 100Meg
+R_P6 PAD6 GNDP 100Meg
+R_SDA SDA GNDP 100Meg
+R_SCL SCL GNDP 100Meg
+V_BUZ N_BUZ GNDP 3.3
+R_BUZ BUZ N_BUZ 30
+V_LOK N_LOK GNDP 3.3
+R_LOK LEDOK N_LOK 30
+R_LERR LEDERR GNDP 30
+.ends ESP32_TOUCH
+
+* OLED SSD1306 I2C (o modulo traz pull-ups de SDA/SCL)
+.subckt OLED_I2C SDA SCL VCC GNDP
+R_VCC VCC GNDP 5k
+R_SDA VCC SDA 10k
+R_SCL VCC SCL 10k
+.ends OLED_I2C
+
+* Buzzer passivo magnetico: bobina ~42 ohm / 10 mH
+.subckt BUZZER P1 P2
+R1 P1 N1 42
+L1 N1 P2 10m
+.ends BUZZER

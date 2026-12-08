@@ -1,0 +1,22 @@
+Um teclado de senha sem nenhum botão. 🔐
+
+Usei o sensor capacitivo que já vem dentro do ESP32: seis pedaços de fita de cobre viraram teclas (1 a 4, APAGAR e OK), com senha, bloqueio e log remoto.
+
+O que tem no projeto:
+• Calibração automática no boot: média das leituras sem toque e limiar em 75% da base
+• Debounce temporal e histerese para o toque não "tremer"
+• Rejeição de toque em dois pads ao mesmo tempo (crosstalk ou dois dedos)
+• Acompanhamento da deriva quando ninguém está usando (umidade e temperatura mudam a leitura)
+• Bloqueio progressivo: 3 erros bloqueiam por 30 s, e o tempo dobra a cada novo bloqueio
+• Feedback com OLED, LEDs e buzzer, e log de cada evento por HTTP POST, com fila e nova tentativa quando o Wi-Fi cai
+• Lógica separada do hardware, com 48 testes automatizados (Unity)
+• CI no GitHub Actions: roda os testes e compila o firmware para ESP32 a cada push
+• Esquemático no LTspice e documentação no GitHub
+
+O que mais me chamou atenção: 4 dos 10 pinos touch do ESP32 são strapping pins. Um pad ligado no GPIO12 pode até impedir a placa de ligar, então a escolha dos pinos já é parte do projeto.
+
+Código e esquemático no GitHub: https://github.com/Grolla05/ESP32-Touch-Keypad-Auth
+
+[adicionar foto/vídeo da montagem]
+
+#ESP32 #Arduino #IoT #Embedded #TouchSensor #Segurança #EngenhariaDeControleEAutomação #Maker #Portfólio
